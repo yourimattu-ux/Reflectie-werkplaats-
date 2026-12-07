@@ -240,8 +240,8 @@ function renderStart() {
     '<p class="eyebrow">Stap 1 · Oriënteren</p><h2 id="orientation-heading" tabindex="-1">Zo schrijf je een reflectieverslag</h2>' +
     '<p>Kies één concreet moment dat past bij je leerdoel. Schrijf in de ik-vorm en beschrijf kort wat er gebeurde. Onderzoek daarna waarom je zo reageerde, wat je ervan leerde en wat je wilt uitproberen.</p>' +
     '<div class="grid orientation-models"><div><h3>STARRT</h3><p>Beschrijf de situatie, je taak, je actie en het resultaat. Onderzoek bij Reflectie je keuzes. Vertaal je inzicht bij Transfer naar wat je volgende keer wilt doen.</p>' +
-    '<iframe class="orientation-video" src="https://www.youtube-nocookie.com/embed/zAio2du-2SE?start=21" title="Uitlegvideo over STARRT vanaf 0:21" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>' +
-    '<p><a href="https://youtu.be/zAio2du-2SE?t=21">Bekijk de STARRT-video op YouTube vanaf 0:21</a></p></div>' +
+    '<div class="actions"><a class="button" href="https://www.youtube.com/watch?v=zAio2du-2SE&amp;t=21s" target="_blank" rel="noopener">Bekijk STARRT op YouTube vanaf 0:21</a></div>' +
+    '<iframe class="orientation-video" src="https://www.youtube-nocookie.com/embed/zAio2du-2SE?start=21" title="Uitlegvideo over STARRT vanaf 0:21" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
     '<div><h3>Korthagen</h3><p>Blik terug op wat je dacht, voelde, wilde en deed. Onderzoek bij Bewustwording de samenhang daartussen. Vergelijk alternatieven en kies er één om uit te proberen.</p>' +
     '<iframe class="orientation-video" src="https://www.youtube-nocookie.com/embed/5UBArx8XiyY" title="Uitlegvideo over Korthagen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>' +
     '<p><a href="https://youtu.be/5UBArx8XiyY">Bekijk de Korthagen-video op YouTube</a></p></div></div>' +

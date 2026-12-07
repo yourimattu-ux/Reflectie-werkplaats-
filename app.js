@@ -154,11 +154,59 @@ function completedCount(entry) {
 }
 
 const routePlan = [
-  ["Kies een moment", "Wat wil je begrijpen aan die praktijkervaring?"],
-  ["Onderzoek je ervaring", "Verken je gedrag, afwegingen en gevoelens."],
-  ["Gebruik feedback", "Vraag iemand mee te denken en scherp je inzicht aan."],
-  ["Probeer iets uit", "Kies een actie en kijk wat die oplevert."]
+  ["Oriënteer je", "Lees hoe je een reflectieverslag opbouwt."],
+  ["Oefen met vragen", "Koppel coachvragen aan onderdelen van een reflectie."],
+  ["Schrijf je eigen reflectie", "Kies een model en werk toe naar een leeractie."]
 ];
+
+const quiz = [
+  ["STARRT", "Wat wilde de cliënt bereiken en waar was ik zelf verantwoordelijk voor?",
+    ["Situatie", "Taak", "Resultaat"], 1, "Bij Taak beschrijf je je rol en het doel dat je met de cliënt had."],
+  ["STARRT", "Wat zag of hoorde ik direct nadat ik een aanwijzing gaf?",
+    ["Resultaat", "Actie", "Reflectie"], 0, "Bij Resultaat beschrijf je wat je handelen opleverde. Wat je zag of hoorde helpt je om dat te onderbouwen."],
+  ["Korthagen", "Wat dacht, voelde, wilde en deed ik vlak voordat ik ingreep?",
+    ["Bewustwording", "Alternatieven", "Terugblikken"], 2, "Bij Terugblikken verken je wat er in het moment bij jou speelde."],
+  ["Korthagen", "Hoe zorgde mijn ongemak met de stilte ervoor dat ik het initiatief overnam?",
+    ["Bewustwording", "Handelen", "Uitproberen"], 0, "Bij Bewustwording onderzoek je hoe je gevoel, aannames en gedrag samenhangen."],
+  ["STARRT", "Wat ga ik bij de volgende oefening anders doen en waaraan merk ik of dat helpt?",
+    ["Reflectie", "Transfer", "Resultaat"], 1, "Bij Transfer vertaal je je inzicht naar concreet en toetsbaar gedrag in een nieuwe situatie."]
+];
+
+const lessonKey = "reflectiewerkplaats-oefening-v1";
+let lessonStage = 0;
+try {
+  lessonStage = Math.min(2, Math.max(0, Number(localStorage.getItem(lessonKey)) || 0));
+} catch {
+  // De route blijft binnen het geopende tabblad beschikbaar.
+}
+
+function openLessonStage(stage, heading) {
+  lessonStage = Math.max(lessonStage, stage);
+  try {
+    localStorage.setItem(lessonKey, String(lessonStage));
+  } catch {
+    // De route blijft binnen het geopende tabblad beschikbaar.
+  }
+  const target = document.querySelector(heading);
+  target.closest("section").hidden = false;
+  target.focus();
+}
+
+function practiceMarkup() {
+  return '<section class="section panel lesson-section" aria-labelledby="practice-heading"' +
+    (lessonStage < 1 ? ' hidden' : '') + '><p class="eyebrow">Stap 2 · Oefenen</p>' +
+    '<h2 id="practice-heading" tabindex="-1">Welke coachvraag past waar?</h2>' +
+    '<p class="practice-case"><strong>Fictieve situatie</strong> Tijdens een keukenactiviteit valt de cliënt stil. Student Sam voelt onrust en geeft meteen een aanwijzing. De cliënt zegt daarna dat die nog aan het nadenken was.</p>' +
+    '<p>Kies per vraag het onderdeel waarvoor die vraag het meest helpt. Na het nakijken kun je je antwoorden aanpassen.</p>' +
+    '<form id="practice-form">' + quiz.map(([model, question, options], index) =>
+      '<fieldset class="practice-item"><legend>' + (index + 1) + '. ' + model + ' · ' + question + '</legend>' +
+      options.map((option, position) => '<label><input type="radio" name="vraag' + index + '" value="' +
+        position + '" required> ' + option + '</label>').join("") +
+      '<p class="practice-feedback" hidden></p></fieldset>'
+    ).join("") + '<div class="actions"><button type="submit">Bekijk de feedback</button></div>' +
+    '<p id="practice-summary" role="status"></p></form>' +
+    '<button data-start-writing' + (lessonStage < 2 ? ' hidden' : '') + '>Ga naar je eigen reflectie</button></section>';
+}
 
 const modelChoice = {
   starrt: ["Mijn handelen onderzoeken", "Welk effect had mijn keuze op het dagelijks handelen van de cliënt?"],
@@ -182,24 +230,28 @@ function renderStart() {
   const source = entries.find(entry => entry.id === previousEntry);
   app.innerHTML = '<section class="hero"><div class="hero-copy"><p class="eyebrow">Ergotherapie · Jaar 2</p>' +
     '<h1>Van ervaring naar je volgende stap</h1><p>Kies een moment uit je praktijk, onderzoek wat er speelde en bepaal zelf wat je de volgende keer wilt uitproberen.</p>' +
-    '<div class="actions"><button data-scroll-models>Vind je reflectiemodel</button>' +
+    '<div class="actions"><button data-scroll-orientation>Begin met oriënteren</button>' +
     (last ? '<a class="button secondary" href="#reflectie/' + last.id + '/' + last.step + '">Ga verder met je reflectie</a>' : '') +
     '</div></div><div class="hero-image" aria-hidden="true"></div></section>' +
     '<section class="section" aria-labelledby="plan-heading"><h2 id="plan-heading">Jouw stappenplan</h2><ol class="route-plan">' +
     routePlan.map(([name, detail], index) => '<li><span class="route-number">' + (index + 1) + '</span><strong>' +
       name + '</strong><span>' + detail + '</span></li>').join("") + '</ol>' +
-    '<p class="cycle">↺ Evalueer je actie en neem de uitkomst mee naar een volgende reflectie.</p></section>' +
-    '<section class="section model-section" aria-labelledby="model-heading"><h2 id="model-heading" tabindex="-1">Welk model past bij jouw vraag?</h2>' +
+    '</section><section class="section panel lesson-section" aria-labelledby="orientation-heading">' +
+    '<p class="eyebrow">Stap 1 · Oriënteren</p><h2 id="orientation-heading" tabindex="-1">Zo schrijf je een reflectieverslag</h2>' +
+    '<p>Kies één concreet moment dat past bij je leerdoel. Schrijf in de ik-vorm en beschrijf kort wat er gebeurde. Onderzoek daarna waarom je zo reageerde, wat je ervan leerde en wat je wilt uitproberen.</p>' +
+    '<div class="grid orientation-models"><div><h3>STARRT</h3><p>Beschrijf de situatie, je taak, je actie en het resultaat. Onderzoek bij Reflectie je keuzes. Vertaal je inzicht bij Transfer naar wat je volgende keer wilt doen.</p></div>' +
+    '<div><h3>Korthagen</h3><p>Blik terug op wat je dacht, voelde, wilde en deed. Onderzoek bij Bewustwording de samenhang daartussen. Vergelijk alternatieven en kies er één om uit te proberen.</p></div></div>' +
+    '<p>Lees eventueel verder bij <a href="https://www.scribbr.nl/stage/reflectieverslag-en-procesverslag/">Scribbr</a> of <a href="https://tesify.nl/reflectieverslag-schrijven/">Tesify</a>.</p>' +
+    '<button data-start-practice>Start de oefening</button></section>' + practiceMarkup() +
+    '<section class="section model-section" aria-labelledby="model-heading"' + (lessonStage < 2 ? ' hidden' : '') +
+    '><p class="eyebrow">Stap 3 · Zelf schrijven</p><h2 id="model-heading" tabindex="-1">Schrijf je eigen reflectie</h2><h3>Welk model past bij jouw vraag?</h3>' +
     (source ? '<p>Je maakt een vervolg op <strong>' + escapeHtml(titleOf(source)) + '</strong>. Kies wat je deze keer wilt onderzoeken.</p>' :
       '<p>Kies wat je wilt onderzoeken aan één moment uit je stage, practicum of simulatie.</p>') +
     '<div class="choice-buttons" role="group" aria-label="Wat wil je onderzoeken?">' +
     Object.entries(modelChoice).map(([key, [label]]) => '<button class="secondary" data-choice="' + key +
       '" aria-pressed="false">' + label + '</button>').join("") + '</div>' +
     '<p id="choice-response" class="choice-response" aria-live="polite" hidden></p>' + cards() +
-    '</section><details class="section"><summary>Zo schrijf je een reflectieverslag</summary>' +
-    '<p>Kies een concreet moment dat past bij je leerdoel. Beschrijf de gebeurtenis kort en neem ruimte voor je afwegingen, je inzicht en je vervolgstap.</p>' +
-    '<p>Je kunt de methoden combineren. Orden je ervaring met STARRT en gebruik de vragen van Korthagen over bewustwording en alternatieven om de reflectiestap te verdiepen.</p>' +
-    '<ul><li><a href="https://www.scribbr.nl/stage/reflectieverslag-en-procesverslag/">Reflectieverslag en procesverslag schrijven bij Scribbr</a></li><li><a href="https://tesify.nl/reflectieverslag-schrijven/">Reflectieverslag schrijven bij Tesify</a></li></ul></details>';
+    '</section>';
 }
 
 function chooseLens(key) {
@@ -322,15 +374,37 @@ app.addEventListener("input", event => {
   if (status.textContent !== message) status.textContent = message;
 });
 
+app.addEventListener("submit", event => {
+  if (event.target.id !== "practice-form") return;
+  event.preventDefault();
+  const answers = new FormData(event.target);
+  let score = 0;
+  event.target.querySelectorAll(".practice-feedback").forEach((feedback, index) => {
+    const [, , options, correct, explanation] = quiz[index];
+    const isCorrect = answers.get("vraag" + index) === String(correct);
+    score += Number(isCorrect);
+    feedback.textContent = (isCorrect ? "Klopt. " : "Deze vraag past het best bij " + options[correct] + ". ") + explanation;
+    feedback.classList.toggle("try-again", !isCorrect);
+    feedback.hidden = false;
+  });
+  document.querySelector("#practice-summary").textContent =
+    score + " van " + quiz.length + " vragen goed. Lees de uitleg en probeer het opnieuw of ga verder.";
+  document.querySelector("[data-start-writing]").hidden = false;
+});
+
 app.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   const data = button.dataset;
-  if ("scrollModels" in data) {
-    document.querySelector("#model-heading").focus();
+  if ("scrollOrientation" in data) {
+    document.querySelector("#orientation-heading").focus();
+  } else if ("startPractice" in data) {
+    openLessonStage(1, "#practice-heading");
+  } else if ("startWriting" in data) {
+    openLessonStage(2, "#model-heading");
   } else if (data.choice) {
     chooseLens(data.choice);
-  } else if (data.new) {
+  } else if (data.new && lessonStage === 2) {
     newEntry(data.new, previousEntry);
     previousEntry = "";
   } else if (data.step !== undefined) {

@@ -136,3 +136,18 @@ details p { margin: 8px 0 0 }
 @media (prefers-reduced-motion: reduce) {
   .model-card { transition: none }
 }
+
+.lesson-section h2, #model-heading { scroll-margin-top: 20px }
+.orientation-models { margin-block: 16px }
+.orientation-models > div, .practice-case { padding: 14px; background: #edf3eb; border-radius: 12px }
+.orientation-models p { margin: 0 }
+.practice-item { min-width: 0; border: 1px solid var(--line); border-radius: 12px; margin: 16px 0; padding: 12px 14px }
+.practice-item legend { font-weight: 750; padding-inline: 5px }
+.practice-item label { display: flex; align-items: center; gap: 8px; width: fit-content; padding: 3px 4px; cursor: pointer }
+.practice-item input { width: auto; accent-color: var(--blue) }
+.practice-feedback { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; background: #e6f1e7 }
+.practice-feedback.try-again { background: #faeddb }
+#practice-summary { margin: 12px 0 }
+@media (min-width: 701px) {
+  .route-plan { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}

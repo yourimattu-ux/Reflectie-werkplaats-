@@ -151,3 +151,13 @@ details p { margin: 8px 0 0 }
 @media (min-width: 701px) {
   .route-plan { grid-template-columns: repeat(3, minmax(0, 1fr)) }
 }
+
+.orientation-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 8px;
+  margin-block: 12px 8px;
+  background: #182b26;
+}

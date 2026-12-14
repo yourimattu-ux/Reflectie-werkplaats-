@@ -12,7 +12,7 @@ header { background: white; border-top: 5px solid var(--purple); border-bottom: 
 .top, main, footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto }
 .top { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 12px }
 .brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 800; color: var(--purple); text-decoration: none }
-.brand span { display: grid; place-items: center; background: var(--purple); color: white; border-radius: 4px; width: 34px; height: 34px; font-size: 23px }
+.brand-mark { display: grid; place-items: center; background: var(--purple); color: white; border-radius: 4px; width: 34px; height: 34px; font-size: 23px }
 nav { display: flex; gap: 22px }
 a { color: var(--purple) }
 nav a { text-decoration: none; font-weight: 650 }
@@ -61,14 +61,14 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 0 0
 [hidden] { display: none !important }
 #review h3 { margin-top: 14px }
 @media (max-width: 680px) {
-  .grid, .workspace { grid-template-columns: 1fr }
-  .steps { display: flex; overflow: auto; padding: 4px; gap: 4px }
+  .grid, .workspace { grid-template-columns: minmax(0, 1fr) }
+  .steps { display: flex; max-width: 100%; overflow: auto; padding: 4px; gap: 4px }
   .steps button { white-space: nowrap; border-color: var(--line) }
   .top, main, footer { width: calc(100% - 28px) }
   .top { min-height: 63px }
   nav { gap: 10px; font-size: .82rem }
   .brand { font-size: .85rem }
-  .brand span { width: 25px; height: 25px }
+  .brand-mark { width: 25px; height: 25px }
 }
 
 main { margin-top: 30px }
@@ -144,3 +144,13 @@ details p { margin: 8px 0 0 }
   margin-block: 12px 8px;
   background: #211941;
 }
+
+.brand strong { line-height: 1.24 }
+.brand small { display: block; margin-top: 3px; color: var(--purple); font-size: .75rem; font-weight: 650 }
+.brand-mark { border-bottom: 4px solid #f35279 }
+.lesson-section { border-top: 4px solid var(--purple) }
+.video-toggle { margin-top: 8px }
+.draft-check { margin-block: 18px; padding: 16px; background: #f1ecff; border-left: 4px solid var(--purple) }
+#draft-check-result ul { padding-inline-start: 22px }
+#draft-check-result li { margin-block: 8px }
+#draft-check-result p { margin: 12px 0 0 }

@@ -10,7 +10,7 @@ const methods = {
       ["Actie", "Wat deed of zei je op het beslissende moment?", "Welke opties zag je toen?", "Welke afweging maakte dat je juist zo handelde?"],
       ["Resultaat", "Wat veranderde er door jouw handelen?", "Waaraan merkte je het effect op de cliënt of diens dagelijks handelen?", "Welke andere factoren kunnen het resultaat verklaren?"],
       ["Reflectie", "Wat leer je over je eigen handelen?", "Welke aanname speelde mee en waarop baseerde je die?", "Wat zou de cliënt of je begeleider als sterk punt of verbeterpunt kunnen zien?", "Hoe beïnvloedde wat je voelde je reactie? Welke twee alternatieven zie je, en wat zou elk voor de cliënt betekenen?"],
-      ["Transfer", "Hoe pas je je inzicht toe in een volgende situatie?", "Bij welke concrete gelegenheid ga je dit proberen?", "Welk gedrag wil je laten zien en waaraan herken je vooruitgang?"]
+      ["Transfer", "In welke andere situatie is dit inzicht bruikbaar?", "Wat hebben beide situaties gemeen?", "Wat vraagt de andere context van je aanpak?"]
     ]
   },
   korthagen: {
@@ -21,7 +21,7 @@ const methods = {
       ["Terugblikken", "Wat dacht, voelde, wilde en deed je op dat moment?", "Wanneer merkte je het gevoel op en wat deed je vervolgens?", "Wat zag je bij de ander en wat vermoed je over diens beleving?"],
       ["Bewustwording", "Wat was voor jou de kern van deze ervaring?", "Hoe hing je gevoel samen met wat je belangrijk vond of nodig had?", "Welk patroon herken je en welke andere verklaring is mogelijk?"],
       ["Alternatieven", "Welke andere reacties passen bij wat je nu begrijpt?", "Wat zou veranderen als je één van je aannames toetst?", "Wat zijn de mogelijke gevolgen van twee alternatieven voor jou en de cliënt?"],
-      ["Uitproberen", "Wat wil je in een volgende situatie anders proberen?", "Wanneer en waar kun je dit oefenen?", "Waaraan merk je of je aanpak werkt, en wie kan daarover meekijken?"]
+      ["Uitproberen", "Welk alternatief kies je om uit te proberen, en waarom?", "Wat maakt dit alternatief passend bij deze cliënt en situatie?", "Onder welke omstandigheden zou je een andere aanpak kiezen?"]
     ]
   }
 };
@@ -33,14 +33,14 @@ const writingHelp = {
     ["Beschrijf precies wat je zelf deed of zei. Kies de handelingen die ertoe deden voor de uitkomst.", "Ik demonstreerde de volledige volgorde en vroeg daarna of alles duidelijk was."],
     ["Onderbouw je beschrijving met iets wat je zag of hoorde. Benoem je interpretatie als je die toevoegt.", "De cliënt vroeg opnieuw welke stap eerst kwam. Ik vermoedde dat ik te veel stappen tegelijk had uitgelegd."],
     ["Neem hier de ruimte. Verbind wat je dacht en voelde met je gedrag, het effect en je leerdoel. Kijk welke feedback of theorie uit je opleiding je uitleg ondersteunt of bijstelt.", "Ik voelde tijdsdruk en nam aan dat voordoen tijd zou besparen. Daardoor vroeg ik pas aan het eind wat duidelijk was. Ik wil eerder nagaan of mijn uitleg aansluit."],
-    ["Kies één handeling die je kunt uitproberen. Maak concreet wanneer je dit doet en welk signaal je gebruikt om te bepalen of het helpt.", "Bij de volgende oefening vraag ik na de eerste stap hoe de cliënt zelf verder zou gaan. Ik noteer welke stappen helder zijn en waar extra uitleg nodig is."]
+    ["Benoem waar je inzicht ook bruikbaar is en hoe je het aanpast aan die context.", "Ook bij een aankleedoefening wil ik ruimte geven voor eigen keuzes. Bij een cliënt die minder makkelijk praat, kan ik twee opties voordoen."]
   ],
   korthagen: [
     ["Kies één moment waarop je nieuwsgierig werd naar je eigen reactie. Leg uit hoe het moment aansluit bij je leerdoel.", "Ik wilde een cliënt ruimte geven om zelf een oplossing te kiezen tijdens een aankleedoefening."],
     ["Zet willen, denken, voelen en doen eerst op een rij. Beschrijf apart wat je bij de cliënt waarnam en wat je over diens beleving vermoedde.", "Ik wilde afwachten, dacht dat de cliënt vastliep en voelde onrust. Ik gaf een aanwijzing. De cliënt hield even stil. Ik wist nog niet hoe die pauze bedoeld was."],
     ["Onderzoek het verband tussen je gevoel, je aanname, je handelen en de context. Zoek een aanwijzing die je eerste verklaring ondersteunt of waardoor je eraan twijfelt.", "Ik nam aan dat de stilte betekende dat de cliënt hulp nodig had. Mijn onrust maakte dat ik de stilte snel invulde. Misschien was de cliënt nog opties aan het afwegen."],
     ["Vergelijk twee reacties op hetzelfde moment. Benoem per reactie wat die vraagt van jou en wat die mogelijk betekent voor de cliënt.", "Ik kan kort afwachten om ruimte te geven of vragen of de cliënt wil dat ik meedenk. Die vraag geeft de cliënt keuze, maar kan ook het nadenken onderbreken."],
-    ["Kies één alternatief en beschrijf wanneer je het uitprobeert. Leg daarna vast wat er gebeurde en gebruik die ervaring als vertrekpunt voor je volgende reflectie.", "Bij een volgende oefening geef ik bij een pauze eerst denktijd. Daarna vraag ik hoe de cliënt mijn ondersteuning heeft ervaren."]
+    ["Kies één alternatief uit de vorige stap en onderbouw je keuze. Werk de uitvoering uit in je actieplan.", "Ik kies ervoor bij een pauze eerst denktijd te geven. De cliënt krijgt zo ruimte om zelf een oplossing te zoeken."]
   ]
 };
 
@@ -60,24 +60,23 @@ const feedbackStep = [
   "Welk deel van je oorspronkelijke reflectie moet je na de feedback nuanceren of concreter maken?"
 ];
 const followStep = [
-  "Verbeterplan en transfer",
-  "Welk gedrag wil je zelf veranderen en waar ga je dat oefenen?",
-  "Welk gedrag ga je in welke situatie uitproberen en waaraan zie je resultaat?",
-  "Wat leert de uitkomst je en welke nieuwe feedbackvraag volgt daaruit?"
+  "Actieplan en leervraag",
+  "Wat wil je leren en hoe ga je dat oefenen?",
+  "Welk klein experiment helpt je om je leervraag te beantwoorden?",
+  "Welke waarneming of reactie vertelt je of je aanpak helpt?"
 ];
 const feedbackFields = [
   ["vraag", "Mijn feedbackvraag"], ["reactie", "Ontvangen feedback"],
   ["herziening", "Wat heb ik aangepast en waarom?"]
 ];
 const followFields = [
-  ["inzicht", "Mijn belangrijkste inzicht"],
-  ["leeractie", "Mijn leeractie en succescriterium"],
+  ["leervraag", "Mijn leervraag"],
+  ["leeractie", "Mijn concrete oefenactie"],
   ["oefenmoment", "Wanneer en waar ga ik dit proberen?"],
-  ["bewijs", "Hoe leg ik vast wat mijn actie oplevert?"],
+  ["bewijs", "Waaraan merk ik of mijn actie helpt?"],
   ["steun", "Wie of wat kan mij helpen?"],
-  ["transfer", "In welke andere situatie kan ik dit toepassen?"],
   ["uitkomst", "Wat gebeurde er toen ik dit probeerde?"],
-  ["nieuweVraag", "Wat stel ik bij en welke feedback vraag ik nu?"]
+  ["nieuweVraag", "Wat stel ik bij na het oefenen?"]
 ];
 
 const app = document.querySelector("#main");
@@ -90,8 +89,16 @@ let previousEntry = "";
 let storageIssue = false;
 
 try {
-  entries = JSON.parse(localStorage.getItem(storeKey) ?? "[]");
+  entries = JSON.parse(localStorage.getItem(storeKey) || "[]");
   if (!Array.isArray(entries)) entries = [];
+  entries = entries.filter(entry => entry && typeof entry.id === "string" &&
+    Object.prototype.hasOwnProperty.call(methods, entry.method) && entry.answers && typeof entry.answers === "object");
+  entries.forEach(entry => {
+    if (typeof entry.title !== "string") entry.title = "";
+    Object.keys(entry.answers).forEach(key => {
+      if (typeof entry.answers[key] !== "string") delete entry.answers[key];
+    });
+  });
 } catch {
   storageIssue = true;
   storageLabel.textContent = "Browseropslag is niet beschikbaar.";
@@ -114,9 +121,21 @@ function save() {
   }
 }
 
+function readCookies() {
+  try {
+    return document.cookie.split(/;\s*/);
+  } catch {
+    return [];
+  }
+}
+
 function remember(id) {
   const secure = location.protocol === "https:" ? "; Secure" : "";
-  document.cookie = cookieKey + "=" + id + "; Max-Age=" + (id ? 31536000 : 0) + "; Path=/; SameSite=Lax" + secure;
+  try {
+    document.cookie = cookieKey + "=" + id + "; Max-Age=" + (id ? 31536000 : 0) + "; Path=/; SameSite=Lax" + secure;
+  } catch {
+    // De portfolio-opslag werkt los van cookies.
+  }
 }
 
 function go(id, index = 0) {
@@ -124,7 +143,7 @@ function go(id, index = 0) {
 }
 
 function newEntry(method, source = "") {
-  const id = typeof crypto.randomUUID === "function" ? crypto.randomUUID() :
+  const id = window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() :
     Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
   entries.unshift({id, method, source, title: "", answers: {}, created: new Date().toISOString(), step: 0});
   save();
@@ -142,14 +161,17 @@ function stepsFor(entry) {
 function fieldsFor(entry, index) {
   const modelCount = methods[entry.method].steps.length;
   if (index === modelCount) return feedbackFields;
-  if (index === modelCount + 1) return followFields;
+  if (index === modelCount + 1) {
+    return followFields.concat(entry.answers.inzicht ? [["inzicht", "Eerder genoteerd inzicht"]] : [],
+      entry.answers.transfer ? [["transfer", "Eerder genoteerde toepassing"]] : []);
+  }
   const answer = ["stap" + index, "Jouw reflectie"];
   return index === 0 ? [["leerdoel", "Leerdoel of competentie"], answer] : [answer];
 }
 
 function completedCount(entry) {
   return methods[entry.method].steps.filter((_, index) =>
-    entry.answers["stap" + index]?.trim()
+    (entry.answers["stap" + index] || "").trim()
   ).length;
 }
 
@@ -168,8 +190,8 @@ const quiz = [
     ["Bewustwording", "Alternatieven", "Terugblikken"], 2, "Bij Terugblikken verken je wat er in het moment bij jou speelde."],
   ["Korthagen", "Hoe zorgde mijn ongemak met de stilte ervoor dat ik het initiatief overnam?",
     ["Bewustwording", "Handelen", "Uitproberen"], 0, "Bij Bewustwording onderzoek je hoe je gevoel, aannames en gedrag samenhangen."],
-  ["STARRT", "Wat ga ik bij de volgende oefening anders doen en waaraan merk ik of dat helpt?",
-    ["Reflectie", "Transfer", "Resultaat"], 1, "Bij Transfer vertaal je je inzicht naar concreet en toetsbaar gedrag in een nieuwe situatie."]
+  ["STARRT", "In welke andere situatie is dit inzicht bruikbaar en hoe pas ik mijn aanpak daar aan?",
+    ["Reflectie", "Transfer", "Resultaat"], 1, "Bij Transfer onderzoek je hoe je een inzicht meeneemt naar een andere situatie."]
 ];
 
 const lessonKey = "reflectiewerkplaats-oefening-v1";
@@ -225,8 +247,9 @@ function cards() {
 }
 
 function renderStart() {
-  const lastId = document.cookie.split("; ").find(item => item.startsWith(cookieKey + "="))?.split("=")[1];
-  const last = entries.find(entry => entry.id === lastId) ?? entries[0];
+  const cookie = readCookies().find(item => item.startsWith(cookieKey + "="));
+  const lastId = cookie && cookie.split("=")[1];
+  const last = entries.find(entry => entry.id === lastId) || entries[0];
   const source = entries.find(entry => entry.id === previousEntry);
   app.innerHTML = '<section class="hero"><div class="hero-copy"><p class="eyebrow">Ergotherapie · Jaar 2</p>' +
     '<h1>Van ervaring naar je volgende stap</h1><p>Kies een moment uit je praktijk, onderzoek wat er speelde en bepaal zelf wat je de volgende keer wilt uitproberen.</p>' +
@@ -239,12 +262,12 @@ function renderStart() {
     '</section><section class="section panel lesson-section" aria-labelledby="orientation-heading">' +
     '<p class="eyebrow">Stap 1 · Oriënteren</p><h2 id="orientation-heading" tabindex="-1">Zo schrijf je een reflectieverslag</h2>' +
     '<p>Kies één concreet moment dat past bij je leerdoel. Schrijf in de ik-vorm en beschrijf kort wat er gebeurde. Onderzoek daarna waarom je zo reageerde, wat je ervan leerde en wat je wilt uitproberen.</p>' +
-    '<div class="grid orientation-models"><div><h3>STARRT</h3><p>Beschrijf de situatie, je taak, je actie en het resultaat. Onderzoek bij Reflectie je keuzes. Vertaal je inzicht bij Transfer naar wat je volgende keer wilt doen.</p>' +
+    '<div class="grid orientation-models"><div><h3>STARRT</h3><p>Beschrijf de situatie, je taak, je actie en het resultaat. Onderzoek bij Reflectie je keuzes. Beschrijf bij Transfer waar je inzicht ook bruikbaar is. In je actieplan leg je vast wat je gaat oefenen.</p>' +
     '<div class="actions"><a class="button" href="https://www.youtube.com/watch?v=-E2_1ZnSDX0" target="_blank" rel="noopener">Bekijk STARRT op YouTube</a></div>' +
-    '<iframe class="orientation-video" src="https://www.youtube-nocookie.com/embed/-E2_1ZnSDX0" title="Uitlegvideo over STARRT" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+    '<button class="secondary video-toggle" data-video="-E2_1ZnSDX0" data-video-title="STARRT">Speel STARRT hier af</button></div>' +
     '<div><h3>Korthagen</h3><p>Blik terug op wat je dacht, voelde, wilde en deed. Onderzoek bij Bewustwording de samenhang daartussen. Vergelijk alternatieven en kies er één om uit te proberen.</p>' +
-    '<iframe class="orientation-video" src="https://www.youtube-nocookie.com/embed/5UBArx8XiyY" title="Uitlegvideo over Korthagen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>' +
-    '<p><a href="https://youtu.be/5UBArx8XiyY">Bekijk de Korthagen-video op YouTube</a></p></div></div>' +
+    '<div class="actions"><a class="button" href="https://youtu.be/5UBArx8XiyY" target="_blank" rel="noopener">Bekijk Korthagen op YouTube</a></div>' +
+    '<button class="secondary video-toggle" data-video="5UBArx8XiyY" data-video-title="Korthagen">Speel Korthagen hier af</button></div></div>' +
     '<p>Lees eventueel verder bij <a href="https://www.scribbr.nl/stage/reflectieverslag-en-procesverslag/">Scribbr</a> of <a href="https://tesify.nl/reflectieverslag-schrijven/">Tesify</a>.</p>' +
     '<button data-start-practice>Start de oefening</button></section>' + practiceMarkup() +
     '<section class="section model-section" aria-labelledby="model-heading"' + (lessonStage < 2 ? ' hidden' : '') +
@@ -278,7 +301,7 @@ function renderPortfolio() {
     (entries.length ? entries.map(entry => {
       const answered = completedCount(entry);
       const total = methods[entry.method].steps.length;
-      const feedback = entry.answers.herziening?.trim() ? " · Herziening vastgelegd" : "";
+      const feedback = (entry.answers.herziening || "").trim() ? " · Herziening vastgelegd" : "";
       return '<article class="entry"><h2>' + escapeHtml(titleOf(entry)) + '</h2><p class="muted">' +
         methods[entry.method].name + ' · ' + answered + ' van ' + total + ' modelstappen ingevuld' + feedback +
         '</p><div class="actions"><a class="button" href="#reflectie/' + entry.id + '/' + entry.step +
@@ -290,8 +313,40 @@ function renderPortfolio() {
 function sectionsFor(entry) {
   return stepsFor(entry).slice(0, -1).map(([heading], index) => [
     heading,
-    fieldsFor(entry, index).map(([key, label]) => [label, entry.answers[key] ?? ""])
+    fieldsFor(entry, index).map(([key, label]) => [label, entry.answers[key] || ""])
   ]);
+}
+
+function checkDraft(entry) {
+  const {answers, method} = entry;
+  const model = methods[method];
+  const analysisIndex = method === "starrt" ? 4 : 2;
+  const nudges = [
+    ["leerdoel", 0, "Verbind de ervaring aan een leerdoel of competentie."],
+    ["leervraag", model.steps.length + 1, "Formuleer wat je over je eigen handelen wilt leren."],
+    ["leeractie", model.steps.length + 1, "Schrijf op welk gedrag je gaat oefenen."],
+    ["oefenmoment", model.steps.length + 1, "Kies een concreet oefenmoment."],
+    ["bewijs", model.steps.length + 1, "Bepaal vooraf waaraan je merkt of de actie helpt."]
+  ];
+  model.steps.forEach(([name], index) => {
+    nudges.push(["stap" + index, index, "Vul de stap " + name + " aan."]);
+  });
+  const tips = nudges.filter(([key]) => !(answers[key] || "").trim());
+  const analysis = (answers["stap" + analysisIndex] || "").trim();
+  if (analysis && !/\b(omdat|doordat|waardoor|daarom|daardoor|aangezien|zodat)\b/i.test(analysis)) {
+    tips.push(["", analysisIndex, "Lees je analyse terug. Leg je uit hoe je gedachte, gevoel of aanname je keuze beïnvloedde?"]);
+  }
+  const learningQuestion = (answers.leervraag || "").trim();
+  if (learningQuestion && !/\?$/.test(learningQuestion)) {
+    tips.push(["", model.steps.length + 1, "Kun je je leervraag formuleren als een vraag die je tijdens het oefenen kunt onderzoeken?"]);
+  }
+
+  const result = app.querySelector("#draft-check-result");
+  result.innerHTML = tips.length ? "<ul>" + tips.map(([, step, message]) =>
+    '<li>' + message + ' <button class="secondary" data-step="' + step + '">Open ' +
+    stepsFor(entry)[step][0] + '</button></li>'
+  ).join("") + "</ul>" : "<p>De gecontroleerde onderdelen zijn ingevuld. Lees je analyse terug en kijk of je concrete waarnemingen je uitleg ondersteunen.</p>";
+  result.focus();
 }
 
 function renderEditor(entry, index) {
@@ -307,9 +362,12 @@ function renderEditor(entry, index) {
     '</p><p><strong>Fictief praktijkvoorbeeld</strong><br>' + guidance[1] + '</p></details>' : "";
   const checklist = '<details><summary>Controleer je reflectie vóór je exporteert</summary><ul>' +
     reviewChecks.map(check => '<li>' + check + '</li>').join("") + '</ul></details>';
+  const draftCheck = '<section class="draft-check" aria-labelledby="draft-check-heading">' +
+    '<h2 id="draft-check-heading">Check je concept</h2><p>Deze check signaleert lege onderdelen en geeft schrijfvragen bij je analyse en leervraag. Je tekst blijft in deze browser.</p>' +
+    '<button data-check-draft>Check mijn reflectie</button><div id="draft-check-result" tabindex="-1" aria-live="polite"></div></section>';
   const isFeedback = index === methods[entry.method].steps.length;
   const isPlan = index === methods[entry.method].steps.length + 1;
-  const planPrompt = isPlan ? '<div class="coach-plan"><strong>Coachvraag</strong><p>Welke kleine actie kun je zelf uitvoeren? Schrijf op wat je gaat doen en aan welk resultaat je merkt dat het helpt. Vul je evaluatie aan zodra je het hebt geprobeerd.</p></div>' : "";
+  const planPrompt = isPlan ? '<div class="coach-plan"><strong>Coachvraag</strong><p>Maak je leervraag onderzoekbaar. Bijvoorbeeld: “Hoe kan ik denktijd geven terwijl ik beschikbaar blijf voor hulp?” Vul de uitkomst en bijstelling aan nadat je hebt geoefend.</p></div>' : "";
   const help = isFeedback ? '<p>Deel je concept en stel je vraag aan iemand die feedback kan geven. Kom terug met de reactie, werk je eerdere antwoorden bij en noteer hieronder welk inzicht je hebt aangescherpt. Beschrijf welke feedback daartoe leidde en eventueel welke theorie uit je opleiding je helpt om het te verklaren.</p>' : "";
   const fields = review ? "" : fieldsFor(entry, index).map(([key, label]) =>
     '<div class="field"><label for="' + key + '">' + label + '</label><textarea id="' + key +
@@ -321,11 +379,11 @@ function renderEditor(entry, index) {
     '</ol></aside><section class="panel"><p class="eyebrow">' + methods[entry.method].name + ' · Stap ' + (index + 1) + ' van ' +
     steps.length + '</p><h1>' + heading + '</h1>' +
     (source ? '<details><summary>Leeractie uit je vorige reflectie</summary><p>' +
-      escapeHtml(titleOf(source)) + '</p><pre>' + escapeHtml([source.answers.inzicht, source.answers.leeractie, source.answers.uitkomst, source.answers.nieuweVraag].filter(value => value?.trim()).join("\n\n") || "Vul je eerdere leeractie aan.") + '</pre></details>' : '') +
+      escapeHtml(titleOf(source)) + '</p><pre>' + escapeHtml([source.answers.leervraag, source.answers.leeractie, source.answers.uitkomst, source.answers.nieuweVraag].filter(value => value && value.trim()).join("\n\n") || "Vul je eerdere leeractie aan.") + '</pre></details>' : '') +
     (index === 0 || review ? '<div class="field"><label for="title">Titel van je reflectie</label><input id="title" maxlength="160" value="' +
       escapeHtml(entry.title) + '" placeholder="Bijvoorbeeld: een hulpvraag verhelderen"></div>' : '') +
     (index === 0 ? '<small>Beschrijf de situatie zonder namen of andere herkenbare cliëntgegevens.</small>' : '') +
-    (review ? '<p>Lees je antwoorden terug. Gebruik de stappen om iets aan te vullen of te herzien.</p>' + checklist + '<div id="review">' +
+    (review ? '<p>Lees je antwoorden terug. Gebruik de stappen om iets aan te vullen of te herzien.</p>' + draftCheck + checklist + '<div id="review">' +
       sectionsFor(entry).map(([name, values], position) => '<details><summary>' + name + '</summary>' +
         values.map(([label, answer]) => '<h3>' + label + '</h3><pre>' + escapeHtml(answer.trim() || "Nog in te vullen") + '</pre>').join("") +
         '<button class="secondary" data-step="' + position + '">Bewerk stap</button></details>').join("") +
@@ -406,6 +464,18 @@ app.addEventListener("click", event => {
     openLessonStage(1, "#practice-heading");
   } else if ("startWriting" in data) {
     openLessonStage(2, "#model-heading");
+  } else if (data.video) {
+    const player = document.createElement("iframe");
+    player.className = "orientation-video";
+    player.src = "https://www.youtube-nocookie.com/embed/" + data.video + "?autoplay=1";
+    player.title = "Uitlegvideo over " + data.videoTitle;
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    player.allowFullscreen = true;
+    button.replaceWith(player);
+    player.focus();
+  } else if ("checkDraft" in data) {
+    checkDraft(current().entry);
   } else if (data.choice) {
     chooseLens(data.choice);
   } else if (data.new && lessonStage === 2) {
@@ -423,7 +493,7 @@ app.addEventListener("click", event => {
     if (entry && confirm("Wil je ‘" + titleOf(entry) + "’ definitief uit deze browser verwijderen?")) {
       entries = entries.filter(item => item.id !== data.delete);
       if (previousEntry === data.delete) previousEntry = "";
-      if (document.cookie.split("; ").includes(cookieKey + "=" + data.delete)) remember("");
+      if (readCookies().includes(cookieKey + "=" + data.delete)) remember("");
       save();
       render();
       focusHeading();
@@ -499,7 +569,7 @@ function downloadPdf(entry) {
         pages.push([]);
         height = 790;
       }
-      pages.at(-1).push("BT /F1 " + size + " Tf 52 " + height + " Td <" + pdfText(line) + "> Tj ET");
+      pages[pages.length - 1].push("BT /F1 " + size + " Tf 52 " + height + " Td <" + pdfText(line) + "> Tj ET");
       height -= size + 5;
     }
     height -= gap;
@@ -543,7 +613,7 @@ function downloadPdf(entry) {
   const url = URL.createObjectURL(new Blob([pdf], {type: "application/pdf"}));
   const link = document.createElement("a");
   link.href = url;
-  link.download = (entry.title.trim().replace(/[^\p{L}\p{N}-]+/gu, "-").replace(/^-|-$/g, "") || "reflectie") + ".pdf";
+  link.download = (entry.title.trim().replace(/[^a-zA-Z0-9À-ÖØ-öø-ÿ-]+/g, "-").replace(/^-|-$/g, "") || "reflectie") + ".pdf";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }

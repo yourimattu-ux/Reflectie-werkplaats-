@@ -11,8 +11,8 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 syste
 header { background: white; border-top: 5px solid var(--purple); border-bottom: 1px solid var(--line) }
 .top, main, footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto }
 .top { display: flex; justify-content: space-between; align-items: center; min-height: 72px; gap: 12px }
-.brand { display: inline-flex; gap: 10px; align-items: center; font-weight: 800; color: var(--purple); text-decoration: none }
-.brand-mark { display: grid; place-items: center; background: var(--purple); color: white; border-radius: 4px; width: 34px; height: 34px; font-size: 23px }
+.brand { display: inline-flex; gap: 16px; align-items: center; font-weight: 800; color: var(--purple); text-decoration: none }
+.brand-logo { display: block; width: clamp(122px, 22vw, 185px); height: auto; flex-shrink: 0 }
 nav { display: flex; gap: 22px }
 a { color: var(--purple) }
 nav a { text-decoration: none; font-weight: 650 }
@@ -67,8 +67,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; margin: 0 0
   .top, main, footer { width: calc(100% - 28px) }
   .top { min-height: 63px }
   nav { gap: 10px; font-size: .82rem }
-  .brand { font-size: .85rem }
-  .brand-mark { width: 25px; height: 25px }
+  .brand { gap: 12px; font-size: .85rem }
 }
 
 main { margin-top: 30px }
@@ -126,6 +125,9 @@ details p { margin: 8px 0 0 }
 .lesson-section h2, #model-heading { scroll-margin-top: 20px }
 .orientation-models { margin-block: 16px }
 .orientation-models > div, .practice-case { padding: 14px; background: #f1ecff; border-radius: 5px }
+.orientation-models > div { display: flex; flex-direction: column; align-items: flex-start }
+.orientation-models h3 { margin-bottom: 0 }
+.video-link { margin-top: auto; padding-top: 10px; font-size: .9rem; font-weight: 650 }
 .orientation-models p { margin: 0 }
 .practice-item { min-width: 0; border: 1px solid var(--line); border-radius: 5px; margin: 16px 0; padding: 12px 14px }
 .practice-item legend { font-weight: 750; padding-inline: 5px }
@@ -144,13 +146,47 @@ details p { margin: 8px 0 0 }
   margin-block: 12px 8px;
   background: #211941;
 }
+.video-preview {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  min-height: 138px;
+  background: radial-gradient(circle at 80% 115%, #8069c8 0 25%, transparent 25.5%),
+    linear-gradient(135deg, #25167a, #453292);
+}
+.orientation-models > div:nth-child(2) .video-preview {
+  background: radial-gradient(circle at 12% 110%, #964a87 0 25%, transparent 25.5%),
+    linear-gradient(135deg, #352181, #662e72);
+}
+.video-play {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: white;
+  color: var(--purple);
+}
+.video-play::after {
+  content: "";
+  margin-left: 4px;
+  border-block: 9px solid transparent;
+  border-left: 14px solid currentColor;
+}
+.video-preview:hover { filter: none; box-shadow: inset 0 0 0 3px #ffacc3 }
+.video-preview:hover .video-play { background: #ffe2ed }
 
-.brand strong { line-height: 1.24 }
+.brand strong { border-left: 1px solid var(--line); padding-left: 16px; line-height: 1.24 }
 .brand small { display: block; margin-top: 3px; color: var(--purple); font-size: .75rem; font-weight: 650 }
-.brand-mark { border-bottom: 4px solid #f35279 }
 .lesson-section { border-top: 4px solid var(--purple) }
-.video-toggle { margin-top: 8px }
 .draft-check { margin-block: 18px; padding: 16px; background: #f1ecff; border-left: 4px solid var(--purple) }
 #draft-check-result ul { padding-inline-start: 22px }
 #draft-check-result li { margin-block: 8px }
 #draft-check-result p { margin: 12px 0 0 }
+
+@media (max-width: 550px) {
+  .top { flex-wrap: wrap; gap: 10px; padding-block: 12px }
+  .top nav { width: 100%; gap: 18px }
+  .brand strong { padding-left: 12px }
+}

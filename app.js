@@ -246,6 +246,12 @@ function cards() {
   ).join("") + "</div>";
 }
 
+function orientationVideo(id, model) {
+  return '<button type="button" class="orientation-video video-preview" data-video="' + id +
+    '" data-video-title="' + model + '" aria-label="Bekijk de uitleg over ' + model + '">' +
+    '<span class="video-play" aria-hidden="true"></span><span>Bekijk de uitleg</span></button>';
+}
+
 function renderStart() {
   const cookie = readCookies().find(item => item.startsWith(cookieKey + "="));
   const lastId = cookie && cookie.split("=")[1];
@@ -262,12 +268,12 @@ function renderStart() {
     '</section><section class="section panel lesson-section" aria-labelledby="orientation-heading">' +
     '<p class="eyebrow">Stap 1 · Oriënteren</p><h2 id="orientation-heading" tabindex="-1">Zo schrijf je een reflectieverslag</h2>' +
     '<p>Kies één concreet moment dat past bij je leerdoel. Schrijf in de ik-vorm en beschrijf kort wat er gebeurde. Onderzoek daarna waarom je zo reageerde, wat je ervan leerde en wat je wilt uitproberen.</p>' +
-    '<div class="grid orientation-models"><div><h3>STARRT</h3><p>Beschrijf de situatie, je taak, je actie en het resultaat. Onderzoek bij Reflectie je keuzes. Beschrijf bij Transfer waar je inzicht ook bruikbaar is. In je actieplan leg je vast wat je gaat oefenen.</p>' +
-    '<div class="actions"><a class="button" href="https://www.youtube.com/watch?v=-E2_1ZnSDX0" target="_blank" rel="noopener">Bekijk STARRT op YouTube</a></div>' +
-    '<button class="secondary video-toggle" data-video="-E2_1ZnSDX0" data-video-title="STARRT">Speel STARRT hier af</button></div>' +
-    '<div><h3>Korthagen</h3><p>Blik terug op wat je dacht, voelde, wilde en deed. Onderzoek bij Bewustwording de samenhang daartussen. Vergelijk alternatieven en kies er één om uit te proberen.</p>' +
-    '<div class="actions"><a class="button" href="https://youtu.be/5UBArx8XiyY" target="_blank" rel="noopener">Bekijk Korthagen op YouTube</a></div>' +
-    '<button class="secondary video-toggle" data-video="5UBArx8XiyY" data-video-title="Korthagen">Speel Korthagen hier af</button></div></div>' +
+    '<div class="grid orientation-models"><div><h3>STARRT</h3>' + orientationVideo("-E2_1ZnSDX0", "STARRT") +
+    '<p>Beschrijf de situatie, je taak, je actie en het resultaat. Onderzoek bij Reflectie je keuzes. Beschrijf bij Transfer waar je inzicht ook bruikbaar is. In je actieplan leg je vast wat je gaat oefenen.</p>' +
+    '<a class="video-link" href="https://www.youtube.com/watch?v=-E2_1ZnSDX0" target="_blank" rel="noopener" aria-label="Open op YouTube: STARRT">Open op YouTube</a></div>' +
+    '<div><h3>Korthagen</h3>' + orientationVideo("5UBArx8XiyY", "Korthagen") +
+    '<p>Blik terug op wat je dacht, voelde, wilde en deed. Onderzoek bij Bewustwording de samenhang daartussen. Vergelijk alternatieven en kies er één om uit te proberen.</p>' +
+    '<a class="video-link" href="https://youtu.be/5UBArx8XiyY" target="_blank" rel="noopener" aria-label="Open op YouTube: Korthagen">Open op YouTube</a></div></div>' +
     '<p>Lees eventueel verder bij <a href="https://www.scribbr.nl/stage/reflectieverslag-en-procesverslag/">Scribbr</a> of <a href="https://tesify.nl/reflectieverslag-schrijven/">Tesify</a>.</p>' +
     '<button data-start-practice>Start de oefening</button></section>' + practiceMarkup() +
     '<section class="section model-section" aria-labelledby="model-heading"' + (lessonStage < 2 ? ' hidden' : '') +

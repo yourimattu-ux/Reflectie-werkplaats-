@@ -72,11 +72,9 @@ const feedbackFields = [
 const followFields = [
   ["leervraag", "Mijn leervraag"],
   ["leeractie", "Mijn concrete oefenactie"],
-  ["oefenmoment", "Wanneer en waar ga ik dit proberen?"],
+  ["oefenmoment", "In welke praktijksituatie wil ik oefenen?"],
   ["bewijs", "Waaraan merk ik of mijn actie helpt?"],
-  ["steun", "Wie of wat kan mij helpen?"],
-  ["uitkomst", "Wat gebeurde er toen ik dit probeerde?"],
-  ["nieuweVraag", "Wat stel ik bij na het oefenen?"]
+  ["steun", "Wie of wat kan mij helpen?"]
 ];
 
 const app = document.querySelector("#main");
@@ -142,9 +140,13 @@ function go(id, index = 0) {
   location.hash = "reflectie/" + id + "/" + index;
 }
 
-function newEntry(method, source = "") {
-  const id = window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() :
+function newEntryId() {
+  return window.crypto && typeof window.crypto.randomUUID === "function" ? window.crypto.randomUUID() :
     Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+}
+
+function newEntry(method, source = "") {
+  const id = newEntryId();
   entries.unshift({id, method, source, title: "", answers: {}, created: new Date().toISOString(), step: 0});
   save();
   go(id);
@@ -162,7 +164,9 @@ function fieldsFor(entry, index) {
   const modelCount = methods[entry.method].steps.length;
   if (index === modelCount) return feedbackFields;
   if (index === modelCount + 1) {
-    return followFields.concat(entry.answers.inzicht ? [["inzicht", "Eerder genoteerd inzicht"]] : [],
+    return followFields.concat(entry.answers.uitkomst ? [["uitkomst", "Eerder genoteerde uitkomst"]] : [],
+      entry.answers.nieuweVraag ? [["nieuweVraag", "Eerder genoteerde bijstelling"]] : [],
+      entry.answers.inzicht ? [["inzicht", "Eerder genoteerd inzicht"]] : [],
       entry.answers.transfer ? [["transfer", "Eerder genoteerde toepassing"]] : []);
   }
   const answer = ["stap" + index, "Jouw reflectie"];
@@ -302,7 +306,7 @@ function chooseLens(key) {
 
 function renderPortfolio() {
   app.innerHTML = '<p class="eyebrow">Ergotherapie · Jaar 2</p><h1>Mijn portfolio</h1>' +
-    '<p>Open een reflectie om verder te schrijven of download de huidige versie voor je portfolio.</p>' +
+    '<p>Open een reflectie of ga verder met de planning en terugblik in je notebook.</p>' +
     '<div class="actions"><a class="button" href="#start">Nieuwe reflectie</a></div><section class="section">' +
     (entries.length ? entries.map(entry => {
       const answered = completedCount(entry);
@@ -311,7 +315,8 @@ function renderPortfolio() {
       return '<article class="entry"><h2>' + escapeHtml(titleOf(entry)) + '</h2><p class="muted">' +
         methods[entry.method].name + ' · ' + answered + ' van ' + total + ' modelstappen ingevuld' + feedback +
         '</p><div class="actions"><a class="button" href="#reflectie/' + entry.id + '/' + entry.step +
-        '">Open reflectie</a><button class="secondary" data-pdf="' + entry.id +
+        '">Open reflectie</a><a class="button secondary" href="' + notebookHref(entry) +
+        '">Open notebook</a><button class="secondary" data-pdf="' + entry.id +
         '">Download PDF</button><button class="secondary danger" data-delete="' + entry.id + '">Verwijder</button></div></article>';
     }).join("") : '<div class="panel">Je hebt nog geen reflecties.</div>') + '</section>';
 }
@@ -331,7 +336,7 @@ function checkDraft(entry) {
     ["leerdoel", 0, "Verbind de ervaring aan een leerdoel of competentie."],
     ["leervraag", model.steps.length + 1, "Formuleer wat je over je eigen handelen wilt leren."],
     ["leeractie", model.steps.length + 1, "Schrijf op welk gedrag je gaat oefenen."],
-    ["oefenmoment", model.steps.length + 1, "Kies een concreet oefenmoment."],
+    ["oefenmoment", model.steps.length + 1, "Beschrijf in welke praktijksituatie je wilt oefenen."],
     ["bewijs", model.steps.length + 1, "Bepaal vooraf waaraan je merkt of de actie helpt."]
   ];
   model.steps.forEach(([name], index) => {
@@ -363,6 +368,7 @@ function renderEditor(entry, index) {
     questions.push("Welke waarneming ondersteunt je verklaring en wat zou je van gedachten doen veranderen?");
   }
   const source = entries.find(item => item.id === entry.source);
+  const latestLog = source && latestNotebookLog(source);
   const guidance = writingHelp[entry.method][index];
   const example = guidance ? '<details><summary>Schrijfhulp en voorbeeld</summary><p>' + guidance[0] +
     '</p><p><strong>Fictief praktijkvoorbeeld</strong><br>' + guidance[1] + '</p></details>' : "";
@@ -373,8 +379,10 @@ function renderEditor(entry, index) {
     '<button data-check-draft>Check mijn reflectie</button><div id="draft-check-result" tabindex="-1" aria-live="polite"></div></section>';
   const isFeedback = index === methods[entry.method].steps.length;
   const isPlan = index === methods[entry.method].steps.length + 1;
-  const planPrompt = isPlan ? '<div class="coach-plan"><strong>Coachvraag</strong><p>Maak je leervraag onderzoekbaar. Bijvoorbeeld: “Hoe kan ik denktijd geven terwijl ik beschikbaar blijf voor hulp?” Vul de uitkomst en bijstelling aan nadat je hebt geoefend.</p></div>' : "";
+  const planPrompt = isPlan ? '<div class="coach-plan"><strong>Coachvraag</strong><p>Maak je leervraag onderzoekbaar. Bijvoorbeeld: “Hoe kan ik denktijd geven terwijl ik beschikbaar blijf voor hulp?” Na je actieplan kun je in het notebook momenten plannen en bijhouden wat je leert.</p></div>' : "";
   const help = isFeedback ? '<p>Deel je concept en stel je vraag aan iemand die feedback kan geven. Kom terug met de reactie, werk je eerdere antwoorden bij en noteer hieronder welk inzicht je hebt aangescherpt. Beschrijf welke feedback daartoe leidde en eventueel welke theorie uit je opleiding je helpt om het te verklaren.</p>' : "";
+  const notebookLink = '<a class="button' + (review ? ' secondary' : '') + '" href="' + notebookHref(entry) +
+    '">' + (review ? 'Open mijn notebook' : 'Plan mijn ontwikkeling') + '</a>';
   const fields = review ? "" : fieldsFor(entry, index).map(([key, label]) =>
     '<div class="field"><label for="' + key + '">' + label + '</label><textarea id="' + key +
     '" data-answer="' + key + '">' + escapeHtml(entry.answers[key]) + '</textarea></div>'
@@ -385,7 +393,7 @@ function renderEditor(entry, index) {
     '</ol></aside><section class="panel"><p class="eyebrow">' + methods[entry.method].name + ' · Stap ' + (index + 1) + ' van ' +
     steps.length + '</p><h1>' + heading + '</h1>' +
     (source ? '<details><summary>Leeractie uit je vorige reflectie</summary><p>' +
-      escapeHtml(titleOf(source)) + '</p><pre>' + escapeHtml([source.answers.leervraag, source.answers.leeractie, source.answers.uitkomst, source.answers.nieuweVraag].filter(value => value && value.trim()).join("\n\n") || "Vul je eerdere leeractie aan.") + '</pre></details>' : '') +
+      escapeHtml(titleOf(source)) + '</p><pre>' + escapeHtml([source.answers.leervraag, source.answers.leeractie, (latestLog && latestLog.observation) || source.answers.uitkomst, (latestLog && latestLog.followUp) || source.answers.nieuweVraag].filter(value => value && value.trim()).join("\n\n") || "Vul je eerdere leeractie aan.") + '</pre></details>' : '') +
     (index === 0 || review ? '<div class="field"><label for="title">Titel van je reflectie</label><input id="title" maxlength="160" value="' +
       escapeHtml(entry.title) + '" placeholder="Bijvoorbeeld: een hulpvraag verhelderen"></div>' : '') +
     (index === 0 ? '<small>Beschrijf de situatie zonder namen of andere herkenbare cliëntgegevens.</small>' : '') +
@@ -399,26 +407,31 @@ function renderEditor(entry, index) {
     (storageIssue ? "Opslaan in deze browser is niet gelukt." : "Wijzigingen worden automatisch opgeslagen.") + '</small><div class="actions">' +
     (index > 0 ? '<button class="secondary" data-step="' + (index - 1) + '">Vorige stap</button>' : '') +
     (review ? '<button data-pdf="' + entry.id + '">Download PDF</button><button class="secondary" data-follow="' + entry.id +
-      '">Start vervolgreflectie</button>' : '<button data-step="' + (index + 1) + '">Volgende stap</button>') +
+      '">Start vervolgreflectie</button>' + notebookLink : isPlan ?
+      notebookLink + '<button class="secondary" data-step="' + (index + 1) + '">Naar overzicht</button>' :
+      '<button data-step="' + (index + 1) + '">Volgende stap</button>') +
     '</div></section></div>';
 }
 
 function current() {
-  const [, id, position] = location.hash.slice(1).split("/");
-  const entry = entries.find(item => item.id === id);
+  const [view, id, position] = location.hash.slice(1).split("/");
+  const isNotebook = view === "notebook";
+  const entry = entries.find(item => (isNotebook ? encodeURIComponent(item.id) : item.id) === id);
   if (!entry) return {};
   const index = Number(position);
-  return {entry, index: Number.isInteger(index) && index >= 0 && index < stepsFor(entry).length ? index : 0};
+  return {entry, isNotebook, index: Number.isInteger(index) && index >= 0 && index < stepsFor(entry).length ? index : 0};
 }
 
 function render() {
-  const {entry, index} = current();
+  const {entry, index, isNotebook} = current();
   const route = location.hash === "#portfolio" || entry ? "#portfolio" : "#start";
   document.querySelectorAll("nav a").forEach(link => {
     if (link.hash === route) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  if (entry) {
+  if (entry && isNotebook) {
+    renderNotebook(entry);
+  } else if (entry) {
     entry.step = index;
     save();
     remember(entry.id);
@@ -442,7 +455,20 @@ app.addEventListener("input", event => {
   if (status.textContent !== message) status.textContent = message;
 });
 
+app.addEventListener("change", event => {
+  if (event.target.id === "notebook-kind") {
+    document.querySelector("#notebook-kind-hint").textContent = notebookPrompts[event.target.value];
+  } else if (event.target.name === "strategy" && event.target.value === "cue" && event.target.checked) {
+    app.querySelector(".notebook-cue").open = true;
+  }
+});
+
 app.addEventListener("submit", event => {
+  if (event.target.id === "notebook-plan" || "notebookLog" in event.target.dataset) {
+    event.preventDefault();
+    handleNotebookSubmit(current().entry, event.target);
+    return;
+  }
   if (event.target.id !== "practice-form") return;
   event.preventDefault();
   const answers = new FormData(event.target);
@@ -464,7 +490,9 @@ app.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   const data = button.dataset;
-  if ("scrollOrientation" in data) {
+  if (Object.keys(data).some(key => key.startsWith("notebook"))) {
+    handleNotebookClick(current().entry, data);
+  } else if ("scrollOrientation" in data) {
     document.querySelector("#orientation-heading").focus();
   } else if ("startPractice" in data) {
     openLessonStage(1, "#practice-heading");
@@ -560,7 +588,7 @@ function wrapText(value, size) {
   return lines;
 }
 
-function downloadPdf(entry) {
+function downloadPdf(entry, notebookOnly = false) {
   if (!entry) return;
   const pages = [[]];
   let height = 790;
@@ -581,12 +609,13 @@ function downloadPdf(entry) {
     height -= gap;
   }
 
-  paragraph(titleOf(entry), 22, 4);
+  paragraph((notebookOnly ? "Notebook: " : "") + titleOf(entry), 22, 4);
   paragraph("Reflectiewerkplaats · Ergotherapie jaar 2 · " + methods[entry.method].name, 11, 6);
   paragraph("Aangemaakt op " + new Intl.DateTimeFormat("nl-NL", {dateStyle: "long"}).format(new Date(entry.created)), 11, 16);
   const source = entries.find(item => item.id === entry.source);
   if (source) paragraph("Vervolg op: " + titleOf(source), 11, 12);
-  for (const [heading, values] of sectionsFor(entry)) {
+  const sections = notebookOnly ? notebookPdfSection(entry) : sectionsFor(entry);
+  for (const [heading, values] of sections) {
     paragraph(heading, 15, 3, true);
     for (const [label, answer] of values) {
       if (values.length > 1) paragraph(label, 11, 2, true);
@@ -619,7 +648,7 @@ function downloadPdf(entry) {
   const url = URL.createObjectURL(new Blob([pdf], {type: "application/pdf"}));
   const link = document.createElement("a");
   link.href = url;
-  link.download = (entry.title.trim().replace(/[^a-zA-Z0-9À-ÖØ-öø-ÿ-]+/g, "-").replace(/^-|-$/g, "") || "reflectie") + ".pdf";
+  link.download = (notebookOnly ? "notebook-" : "") + (entry.title.trim().replace(/[^a-zA-Z0-9À-ÖØ-öø-ÿ-]+/g, "-").replace(/^-|-$/g, "") || "reflectie") + ".pdf";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }

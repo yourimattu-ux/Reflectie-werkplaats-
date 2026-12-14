@@ -190,3 +190,30 @@ details p { margin: 8px 0 0 }
   .top nav { width: 100%; gap: 18px }
   .brand strong { padding-left: 12px }
 }
+
+.notebook { max-width: 860px; margin-inline: auto }
+.notebook-heading { margin-top: 16px; padding: 22px 24px; background: #f1ecff; border-left: 5px solid var(--purple) }
+.notebook-heading p { margin-bottom: 6px }
+.notebook-heading .actions { gap: 12px 20px; font-size: .92rem }
+.notebook-notice { margin-block: 16px; padding: 12px 16px; background: #fff0f4; border-left: 4px solid #f35279 }
+.notebook-context pre, .notebook-moment pre { margin: 4px 0 12px }
+.notebook-form select { width: 100%; padding: 10px 12px; border: 1px solid #aeb8cc; border-radius: 4px; background: white; color: var(--ink); font: inherit }
+.notebook-form textarea, .notebook-log-form textarea { min-height: 84px }
+.notebook-strategies { min-width: 0; padding: 0; border: 0 }
+.notebook-strategies legend { padding: 0; margin-bottom: 6px; font-weight: 700 }
+.notebook-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px }
+.notebook-choices label { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 4px; cursor: pointer }
+.notebook-choices input { width: auto; margin: 5px 0 0; accent-color: var(--purple) }
+.notebook-choices small { display: block; font-weight: 400 }
+.notebook-choices label:focus-within { border-color: var(--purple) }
+.notebook-dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.notebook-dates input { min-width: 0 }
+.notebook-form .status:empty, #notebook-status:empty { display: none }
+.notebook-timeline { display: grid; gap: 12px; list-style: none; padding: 0 }
+.notebook-moment { border-left: 4px solid var(--purple) }
+.notebook-log-form { margin-top: 12px }
+.notebook-log-form textarea { margin-bottom: 10px }
+@media (max-width: 600px) {
+  .notebook-choices, .notebook-dates { grid-template-columns: minmax(0, 1fr) }
+  .notebook-heading { padding: 16px }
+}
